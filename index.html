@@ -1,150 +1,17 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>2026马年新年 - 农历春节庆祝</title>
-
-    <!-- 外部字体引用 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@400;700&display=swap"
-        rel="stylesheet">
-
-    <!-- 内部CSS文件引用 -->
-    <link rel="stylesheet" href="css/styles.css">
-    <!-- Favicon设置 -->
-    <link rel="icon" type="image/png" href="img/backimg.png" sizes="16x16">
-    <link rel="icon" type="image/png" href="img/backimg.png" sizes="32x32">
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>xinnian</title>
+    <script src="/js/lunar.js"></script>
 </head>
 
 <body>
-    <!-- 背景画布层 -->
-    <canvas id="stars-canvas"></canvas>
-    <canvas id="particles-canvas"></canvas>
-
-    <!-- 背景装饰 -->
-    <div class="glow-bg"></div>
-    <div class="horse-theme-bg"></div>
-
-    <!-- 主容器 -->
-    <div class="container">
-        <!-- 顶部标题 -->
-        <header class="header">
-            <h1 class="main-title">2026新年快乐</h1>
-            <h2 class="horse-year">丙午马年</h2>
-        </header>
-
-        <!-- 主要内容区域 -->
-        <main class="main-content">
-            <!-- 左侧祝福语 -->
-            <section class="left-blessing">
-                <div class="blessing-icon">
-                    <i class="fas fa-star"></i>
-                </div>
-                <h3 class="blessing-title">祝福</h3>
-                <div class="blessing-content">
-                    祝您新年快乐，恭喜发财！
-                </div>
-            </section>
-
-            <!-- 中央内容区域 -->
-            <section class="center-content">
-                <!-- 日期显示区域 -->
-                <div class="date-display">
-                    <div class="lunar-date">
-                        <div class="lunar-date-title">农历日期</div>
-                        <div class="lunar-date-main">计算中...</div>
-                        <div class="lunar-date-sub">马年</div>
-                    </div>
-
-                    <div class="solar-date">
-                        <div class="solar-date-title">公历日期</div>
-                        <div class="solar-date-main">计算中...</div>
-                        <div class="solar-date-sub">2026年</div>
-                    </div>
-                </div>
-
-                <!-- 倒计时区域 -->
-                <section class="countdown-section">
-                    <h2 class="countdown-title">距离下个春节还有</h2>
-                    <div class="countdown-timer">
-                        <div class="countdown-item" data-unit="days">
-                            <span class="countdown-number">00</span>
-                            <span class="countdown-label">天</span>
-                        </div>
-                        <div class="countdown-item" data-unit="hours">
-                            <span class="countdown-number">00</span>
-                            <span class="countdown-label">时</span>
-                        </div>
-                        <div class="countdown-item" data-unit="minutes">
-                            <span class="countdown-number">00</span>
-                            <span class="countdown-label">分</span>
-                        </div>
-                        <div class="countdown-item" data-unit="seconds">
-                            <span class="countdown-number">00</span>
-                            <span class="countdown-label">秒</span>
-                        </div>
-                    </div>
-                    <div class="countdown-message">让我们一起迎接新年的到来！</div>
-                </section>
-            </section>
-
-            <!-- 右侧祝福语 -->
-            <section class="right-blessing">
-                <div class="blessing-icon">
-                    <i class="fas fa-heart"></i>
-                </div>
-                <h3 class="blessing-title">寄语</h3>
-                <div class="blessing-content">
-                    祝您身体健康，工作顺利！
-                </div>
-            </section>
-        </main>
-
-        <!-- 底部信息 -->
-        <footer class="footer">
-            <p class="footer-text">愿您在新的一年里心想事成，万事如意！</p>
-            <p class="footer-text">点击祝福语可复制内容，双击查看特效 ✨</p>
-        </footer>
-    </div>
-
-    <!-- 农历JavaScript文件引用 -->
-    <script src="js/lunar.js"></script>
-    <!-- 桌宠元素 -->
-    <div class="pet-container" style="position: fixed; bottom: 20px; left: 20px; z-index: 9999;">
-
-
-        <!-- 图像元素 -->
-        <img src="img/door.png" alt="门" class="pet-state door" id="door-state" style="display: block;">
-        <img src="img/door-person.png" alt="门-人" class="pet-state door-person" id="door-person-state"
-            style="display: none;">
-        <img src="img/standing.png" alt="静立" class="pet-state standing" id="standing-state" style="display: none;">
-
-        <!-- 视频元素 -->
-        <video class="pet-state door-open" id="door-open-video" style="display: none;" loop="false" preload="none">
-            <source src="img/door-open.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
-        <video class="pet-state door-close" id="door-close-video" style="display: none;" loop="false" preload="none">
-            <source src="img/door-close.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
-        <video class="pet-state spring-couplet" id="spring-couplet-video" style="display: none;" loop="false"
-            preload="none">
-            <source src="img/spring-couplet.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
-        <video class="pet-state put-away-couplet" id="put-away-couplet-video" style="display: none;" loop="false"
-            preload="none">
-            <source src="img/put-away-couplet.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
-    </div>
-
-    <!-- 主要JavaScript文件引用 -->
-    <script src="js/main.js"></script>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
 </body>
 
 </html>
